@@ -1,0 +1,10 @@
+customtkinter>=5.2.2,<6.0
+Pillow>=11.3,<13.0
+yt-dlp[curl-cffi]==2026.10.26
+# Runtime dependencies used by MediaVault. Mutagen is unnecessary for its outputs.
+yt-dlp-ejs==0.8.0
+certifi==2026.10.23
+brotli==1.2.1
+pycryptodomex==3.24.1
+requests==2.34.2
+websockets==17.4
