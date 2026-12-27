@@ -24,6 +24,8 @@ analysis = Analysis(
     datas=customtkinter_data + yt_dlp_data + ejs_data + notices + [
         ("assets/MediaVault.ico", "assets"),
         ("assets/mediavault-mark.png", "assets"),
+        ("assets/mediavault-mascot.png", "assets"),
+        ("assets/veyr-visit-sprites.webp", "assets"),
         ("THIRD_PARTY_NOTICES.md", "."),
         ("LICENSE", "."),
     ],

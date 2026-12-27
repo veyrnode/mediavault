@@ -1,47 +1,68 @@
-![MediaVault](assets/mediavault-wordmark.png)
+<div align="center">
+  <img src="assets/mediavault-avatar.png" alt="" width="90" height="90">
+  <h1>MediaVault</h1>
+  <p>A Windows desktop app for saving clips and getting them ready to edit.</p>
+  <p><strong>YouTube · X · Instagram · TikTok</strong></p>
+  <a href="https://github.com/veyrnode/mediavault/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/Windows_x64-v1.2.0_preview-3456ef?style=for-the-badge" alt="Get the Windows x64 preview"></a>
+  <a href="https://ko-fi.com/veyrnode"><img src="https://img.shields.io/badge/Support_Veyr-Ko--fi-BC2844?style=for-the-badge&amp;logo=kofi&amp;logoColor=white" alt="Support Veyr on Ko-fi"></a>
+  <p><a href="#quick-start">Quick start</a> · <a href="#cut-workspace">Cut workspace</a> · <a href="#build-from-source">Build from source</a> · <a href="LICENSE">MIT license</a></p>
+</div>
 
-# MediaVault
-
-MediaVault is a Windows desktop app for saving and organizing videos you own or have permission to download. It supports individual video links from YouTube, X, Instagram, and TikTok. The interface defaults to English and can switch to Spanish in Settings.
+![MediaVault Download screen with the analyzed demo clip and output controls](assets/download-screen.jpg)
 
 ## What you can do
 
-- **Download** analyzes a link and shows its title, thumbnail when available, creator, duration, and available resolutions. Choose MP4 video or MP3 audio at 320 kbps when the source has audio.
-- **Queue** shows live progress and transfer speed for each job. Cancel or retry a job and open the destination of a completed download.
-- **Library** lists completed downloads across sessions. Search by title or filename, filter by format, and open the containing folder.
-- **Settings** saves your default destination, format, quality, and in-app notification preference. It can check the FFmpeg, FFprobe, and Deno executables and use a tools folder you select.
-- **About** shows the app version, author, and third-party credits.
+- **Save a video or its audio.** Analyze a link, inspect the available formats and choose MP4 up to 2160p or MP3 at 320 kbps. Quality depends on the source.
+- **Choose the right video.** Pick among supported videos in X posts and quotes or Instagram carousels when the analysis finds multiple items.
+- **Prepare media for your editor.** Save export profiles, track jobs in the queue, search your download history, and drag finished files into Windows editors that accept file drops.
+- **Make it your workspace.** Switch between dark and light themes, use English or Spanish, and customize interface motion and the sidebar companion.
 
-## Screenshots
+## Cut workspace
 
-![MediaVault Download screen on Windows](assets/download-screen.jpg)
+Scrub the filmstrip, inspect frames, and zoom the audio waveform up to 32×. Set precise in/out points or split one video into multiple fragments. The **Media Inspector** compares the source and export settings side by side.
 
-![MediaVault Settings screen on Windows](assets/settings-screen.jpg)
+![Cut workspace showing three fragments, waveform and a ProRes 422 LT export with a companion proxy](assets/cut-workspace.jpg)
 
-## Run on Windows
+| Output | Use it for |
+| --- | --- |
+| MP4 or MP3 | Video clips and audio, at qualities available for the source |
+| ProRes 422 LT + PCM (MOV) | An editing file with uncompressed audio when the source has audio |
+| H.264 proxy (MP4) | A lightweight editing copy up to 720 px on the longest side |
 
-Open `MediaVault.exe` on 64-bit Windows. The portable pre-release bundles Python and the app's Python dependencies. It is unsigned. Internet access is required to analyze and download links.
+Add a matching H.264 proxy to a ProRes export if your workflow uses both. Fragments queued together share one source download. The queue tracks the shared download and the individual exports.
 
-Install **FFmpeg and FFprobe** for downloads, plus **Deno** for full YouTube format support. With Windows Package Manager:
+![MediaVault Queue in light mode showing three fragments sharing one source download](assets/queue-screen.jpg)
+
+Screenshots show the app with demonstration media and sample queue entries.
+
+## Quick start
+
+1. Open the **[v1.2.0 Windows preview](https://github.com/veyrnode/mediavault/releases/tag/v1.2.0)** and download `MediaVault.exe`. The app is portable, unsigned, and built for 64-bit Windows.
+2. Install **FFmpeg and FFprobe** for downloads and exports. Install **Deno** for full YouTube format support. In PowerShell, with Windows Package Manager:
+
+   ```powershell
+   winget install --id Gyan.FFmpeg --exact
+   winget install --id DenoLand.Deno --exact
+   ```
+
+3. Reopen MediaVault. In **Settings → Media engine**, select **Refresh**. If FFmpeg and FFprobe are outside PATH, select their folder with **Tools folder**. Manual installers are available from [FFmpeg](https://ffmpeg.org/download.html#build-windows) and [Deno](https://docs.deno.com/runtime/getting_started/installation/).
+4. Paste a link to a video you own or have permission to download. Select **Analyze**, choose an output, and select **Add to queue**. Open **Cut workspace** after analysis to export selected ranges.
+
+The release includes a SHA-256 checksum. In the folder where you saved the EXE, run the following and compare the hash with `MediaVault.exe.sha256`.
 
 ```powershell
-winget install --id Gyan.FFmpeg --exact
-winget install --id DenoLand.Deno --exact
+Get-FileHash .\MediaVault.exe -Algorithm SHA256
 ```
 
-Reopen MediaVault after installation. In **Settings → Media engine**, select **Refresh** to verify the tools. You can also use the [FFmpeg downloads page](https://ffmpeg.org/download.html#build-windows) and [Deno installation guide](https://docs.deno.com/runtime/getting_started/installation/). If the tools are outside PATH, select the folder containing both FFmpeg and FFprobe under **Tools folder** and add Deno to PATH.
+## Access and privacy
 
-1. Paste a link to a single recorded video and select **Analyze**.
-2. Choose a format and a destination. Confirm you have permission to download the video, then select **Add to queue**.
-3. Use **Queue** to follow the job or **Library** to find completed files.
+MediaVault analyzes individual recorded-video links and saves the streams the platform makes available. Platform access and formats can change. If a link requires sign-in, **Advanced options** can optionally use a local browser session that already has permission to view it. Browser protections can prevent session access.
 
-The actual choices depend on what the platform exposes. A 4K preference selects the highest available quality up to 4K when possible. MediaVault uses the source streams provided by the platform and does not erase embedded watermarks. Private or restricted posts require a session that already has access. The optional selector in **Advanced options** uses cookies from the chosen local browser for the selected platform. Browser restrictions can prevent session access.
+The app has no telemetry. Preferences and completed-file paths are stored in `%LOCALAPPDATA%\MediaVault\state.json`; browser cookies and session URLs are kept out of this file. Queue state is session-only. MediaVault cleans up temporary source files during normal completion or shutdown.
 
-The queue lasts for the current session. Closing the app cancels queued jobs and lets active processing stop before exit. A network call or FFmpeg operation may need time to finish before cancellation takes effect.
+## Build from source
 
-## Run from source
-
-Use Python 3.11 or newer with Tk, FFmpeg and FFprobe in the same directory, and Deno 2.3 or newer for full YouTube format support. Put the tools on PATH or select their directory under **Settings → Media engine**.
+Use Python 3.11+ with Tk and the external media tools above. From the repository root on Windows:
 
 ```powershell
 python -m venv .venv
@@ -49,28 +70,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-## Build the standalone executable
+To package the Windows x64 executable with its checksum and notices, run `.\build.ps1`. The output is in `dist\`. The local media pipeline check is `.\.venv-build\Scripts\python.exe tools\check_local.py` after installing FFmpeg.
 
-Use Windows x64 with 64-bit Python 3.11 or newer from python.org. FFmpeg, FFprobe and Deno are external runtime tools and are unnecessary for the build.
+## Support and license
 
-```powershell
-.\build.ps1
-```
+Developed by [Veyr](https://github.com/veyrnode). If MediaVault helps you edit, you can contribute from **Support Veyr** in the sidebar or support the project directly on Ko-fi. Contributions are optional and help maintain MediaVault and build more free tools. **[♡ Support Veyr on Ko-fi](https://ko-fi.com/veyrnode)**
 
-The build produces `dist/MediaVault.exe`, its SHA-256 checksum, the project license and third-party notices. Use `-ReleaseDirectory dist\v1.1.0-pre-release` for a separate output directory and `-SkipInstall` to reuse an existing build environment. Run the media pipeline check with `.\.venv-build\Scripts\python.exe tools\check_local.py` after installing FFmpeg. It serves a generated silent clip over loopback and checks MP4, MP3, cancellation, duplicate filenames, and persistence.
-
-## Privacy
-
-Preferences and completed-file paths are stored in `%LOCALAPPDATA%\MediaVault\state.json` on Windows. The app has no telemetry. Session URLs and browser cookies are kept out of this file, and logged errors use short, generic messages. Folder labels hide the parent path in the app. A failed or cancelled job removes its staging files during normal shutdown.
-
-Spotify is outside the current feature set. A future integration is limited to metadata, playlists, and links through Spotify's official API.
-
-## Credits
-
-Developed by Veyr (@veyrnode).
-
-[GitHub](https://github.com/veyrnode) · [X](https://x.com/veyrnode)
-
-MediaVault source code and documentation are available under the [MIT License](LICENSE). Third-party components retain their own licenses. See the [third-party notices](THIRD_PARTY_NOTICES.md) for details.
-
-The [brand assets](assets/BRAND.md) include the icon, horizontal wordmark, and social avatar.
+MediaVault is released under the [MIT License](LICENSE). See the [third-party notices](THIRD_PARTY_NOTICES.md) and [release notes](RELEASE_NOTES.md) for bundled components and version details.
